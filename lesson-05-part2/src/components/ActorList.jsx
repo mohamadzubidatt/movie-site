@@ -9,7 +9,7 @@ function ActorList({ title, actors }) {
         {actors.map(actor => (
           <ActorCard
             key={actor.id}
-            fullName={actor.name}
+            name={actor.name}
             birthYear={actor.birthYear}
             country={actor.country}
             popularity={actor.popularity}
