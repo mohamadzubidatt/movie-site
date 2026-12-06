@@ -4,7 +4,7 @@ import Footer from "./components/Footer.jsx";
 import MovieList from "./components/MovieList.jsx";
 import SearchBar from "./components/SearchBar.jsx";
 import AddMovieForm from "./components/AddMovieForm.jsx";
-import ActorsPage from "./components/ActorPage.jsx";
+import ActorsPage from "./components/ActorsPage.jsx";
 import { movies } from "./data/movies.js";
 
 function App() {
