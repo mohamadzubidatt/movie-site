@@ -11,7 +11,7 @@ function ActorCard({ name, birthYear, country, popularity, oscars, photo }) {
         </p>
         <div className="actor-card__footer">
           <span className="actor-card__popularity">פופולריות {popularity}</span>
-          {oscars && <span className="actor-card__oscar">🏆 {oscars}</span>}
+          {oscars > 0 && <span className="actor-card__oscar">🏆 {oscars}</span>}
         </div>
       </div>
     </article>
