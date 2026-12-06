@@ -1,7 +1,7 @@
 import ActorCard from "./ActorCard.jsx";
 import "./ActorList.css";
 
-function ActorList({ title, actors }) {
+function ActorList({ title, actors, selectedId, onSelect }) {
   return (
     <section className="actor-list">
       <h2 className="actor-list__title">{title}</h2>
@@ -21,6 +21,8 @@ function ActorList({ title, actors }) {
               oscars={actor.oscars}
               photo={actor.photo}
               movieCount={actor.movieIds.length}
+              selected={actor.id === selectedId}
+              onSelect={() => onSelect(actor.id)}
             />
           ))}
         </div>

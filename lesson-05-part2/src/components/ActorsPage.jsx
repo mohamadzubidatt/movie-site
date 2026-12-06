@@ -1,7 +1,9 @@
 import { useState } from "react";
 import ActorList from "./ActorList.jsx";
 import ActorsToolbar from "./ActorsToolbar.jsx";
+import MovieList from "./MovieList.jsx";
 import { actors } from "../data/actors.js";
+import { movies } from "../data/movies.js";
 
 // Every country once, built from the data, so a new actor's country shows up by itself
 const countries = actors
@@ -14,6 +16,7 @@ function ActorsPage() {
   const [country, setCountry] = useState("all");
   const [sortBy, setSortBy] = useState("name");
   const [onlyOscar, setOnlyOscar] = useState(false);
+  const [selectedId, setSelectedId] = useState(null);
 
   const mostPopular = actors.filter(actor => actor.popularity >= 90);
 
@@ -35,6 +38,11 @@ function ActorsPage() {
 
   const isFiltered = onlyOscar || country !== "all" || text !== "";
 
+  const selectedActor = actors.find(actor => actor.id === selectedId);
+  const selectedMovies = selectedActor
+    ? movies.filter(movie => selectedActor.movieIds.includes(movie.id))
+    : [];
+
   function compareActors(a, b) {
     if (sortBy === "age") {
       return b.birthYear - a.birthYear; // youngest first
@@ -52,6 +60,11 @@ function ActorsPage() {
     setOnlyOscar(!onlyOscar);
   }
 
+  // Clicking the selected actor again closes the panel
+  function toggleSelected(id) {
+    setSelectedId(selectedId === id ? null : id);
+  }
+
   function resetFilters() {
     setOnlyOscar(false);
     setQuery("");
@@ -65,7 +78,12 @@ function ActorsPage() {
         <p>מי משחק בסרטים שבקטלוג שלנו.</p>
       </section>
 
-      <ActorList title="הכי פופולריים" actors={mostPopular} />
+      <ActorList
+        title="הכי פופולריים"
+        actors={mostPopular}
+        selectedId={selectedId}
+        onSelect={toggleSelected}
+      />
 
       <div className="toolbar">
         <ActorsToolbar
@@ -90,7 +108,21 @@ function ActorsPage() {
         )}
       </div>
 
-      <ActorList title={`כל השחקנים (${shownActors.length})`} actors={shownActors} />
+      {selectedActor && (
+        <section className="actor-movies">
+          <MovieList title={`הסרטים של ${selectedActor.name}`} movies={selectedMovies} />
+          <button className="btn actor-movies__close" onClick={() => setSelectedId(null)}>
+            סגירה
+          </button>
+        </section>
+      )}
+
+      <ActorList
+        title={`כל השחקנים (${shownActors.length})`}
+        actors={shownActors}
+        selectedId={selectedId}
+        onSelect={toggleSelected}
+      />
     </>
   );
 }
