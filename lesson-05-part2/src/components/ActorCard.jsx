@@ -3,7 +3,7 @@ import "./ActorCard.css";
 function ActorCard({ name, birthYear, country, popularity, oscars, photo }) {
   return (
     <article className="actor-card">
-      <img className="actor-card__photo" src="photo" alt={name} />
+      <img className="actor-card__photo" src={photo} alt={name} />
       <div className="actor-card__body">
         <h3 className="actor-card__name">{name}</h3>
         <p className="actor-card__meta">
