@@ -15,6 +15,8 @@ function ActorsPage() {
   const [sortBy, setSortBy] = useState("name");
   const [onlyOscar, setOnlyOscar] = useState(false);
 
+  const mostPopular = actors.filter(actor => actor.popularity >= 90);
+
   const text = query.trim().toLowerCase();
 
   let shownActors = actors;
@@ -62,6 +64,8 @@ function ActorsPage() {
         <h1>השחקנים</h1>
         <p>מי משחק בסרטים שבקטלוג שלנו.</p>
       </section>
+
+      <ActorList title="הכי פופולריים" actors={mostPopular} />
 
       <div className="toolbar">
         <ActorsToolbar
