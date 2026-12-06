@@ -13,10 +13,14 @@ function ActorsPage() {
   const [query, setQuery] = useState("");
   const [country, setCountry] = useState("all");
   const [sortBy, setSortBy] = useState("name");
+  const [onlyOscar, setOnlyOscar] = useState(false);
 
   const text = query.trim().toLowerCase();
 
   let shownActors = actors;
+  if (onlyOscar) {
+    shownActors = shownActors.filter(actor => actor.oscars > 0);
+  }
   if (country !== "all") {
     shownActors = shownActors.filter(actor => actor.country === country);
   }
@@ -26,6 +30,8 @@ function ActorsPage() {
     );
   }
   shownActors = [...shownActors].sort(compareActors);
+
+  const isFiltered = onlyOscar || country !== "all" || text !== "";
 
   function compareActors(a, b) {
     if (sortBy === "age") {
@@ -38,6 +44,16 @@ function ActorsPage() {
       return b.movieIds.length - a.movieIds.length;
     }
     return a.name.localeCompare(b.name);
+  }
+
+  function toggleOscar() {
+    setOnlyOscar(!onlyOscar);
+  }
+
+  function resetFilters() {
+    setOnlyOscar(false);
+    setQuery("");
+    setCountry("all");
   }
 
   return (
@@ -57,7 +73,17 @@ function ActorsPage() {
           sortBy={sortBy}
           onSortChange={setSortBy}
         />
-        <button className="btn">רק זוכי אוסקר</button>
+        <button
+          className={onlyOscar ? "btn btn--active" : "btn"}
+          onClick={toggleOscar}
+        >
+          רק זוכי אוסקר
+        </button>
+        {isFiltered && (
+          <button className="btn" onClick={resetFilters}>
+            ניקוי
+          </button>
+        )}
       </div>
 
       <ActorList title={`כל השחקנים (${shownActors.length})`} actors={shownActors} />
