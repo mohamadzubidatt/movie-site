@@ -17,7 +17,7 @@ function Header({ page, onPageChange }) {
           </button>
           <button
             className={page === "actors" ? "header__link header__link--active" : "header__link"}
-            onClick={onPageChange("actors")}
+            onClick={() => onPageChange("actors")}
           >
             שחקנים
           </button>
