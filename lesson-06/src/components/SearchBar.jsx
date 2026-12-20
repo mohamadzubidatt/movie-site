@@ -26,7 +26,7 @@ function SearchBar({
         <select
           className={genre !== "all" ? "search-bar__input search-bar__input--active" : "search-bar__input"}
           value={genre}
-          onChange={e => onGenreChange(e.target.genre)}
+          onChange={e => onGenreChange(e.target.value)}
         >
           <option value="all">כל הז׳אנרים</option>
           <option value="Action">Action</option>
