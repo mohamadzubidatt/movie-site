@@ -1,0 +1,95 @@
+/* עמוד של סרט: פוסטר בצד, פרטים לידו */
+.movie-page {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 40px;
+  align-items: start;
+}
+
+.movie-page__poster {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.movie-page__info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.movie-page__title {
+  font-size: 36px;
+  font-weight: 700;
+}
+
+.movie-page__meta {
+  color: var(--muted);
+}
+
+.movie-page__rating {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--gold);
+}
+
+.movie-page__status {
+  padding: 2px 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.movie-page__status--on {
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-color: var(--accent-soft);
+}
+
+.movie-page__subtitle {
+  margin-top: 24px;
+  font-size: 20px;
+  font-weight: 500;
+}
+
+.movie-page__cast {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 0 0 24px;
+  padding: 0;
+  list-style: none;
+}
+
+.movie-page__actor {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.movie-page__actor img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.movie-page__empty {
+  margin-bottom: 24px;
+  color: var(--muted);
+}
+
+/* מסך צר: הפוסטר מעל הפרטים */
+@media (max-width: 640px) {
+  .movie-page {
+    grid-template-columns: 1fr;
+  }
+
+  .movie-page__poster {
+    max-width: 240px;
+  }
+}
